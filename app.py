@@ -13,11 +13,15 @@ def translate():
     data = request.get_json()
     text = data.get('text', '')
     
+    # ✅ NEW: get target language from request
+    target_lang = data.get('target_lang', 'nl')
+
     if not text:
         return jsonify({'error': 'No text provided'}), 400
-    
+
     try:
-        translation = translate_text(text)
+        # ✅ NEW: pass target_lang to translate_text
+        translation = translate_text(text, target_lang)
         return jsonify({'translation': translation})
     except Exception as e:
         return jsonify({'error': str(e)}), 500
@@ -26,10 +30,10 @@ def translate():
 def summarize():
     data = request.get_json()
     text = data.get('text', '')
-    
+
     if not text:
         return jsonify({'error': 'No text provided'}), 400
-    
+
     try:
         summary = summarize_text(text)
         return jsonify({'summary': summary})

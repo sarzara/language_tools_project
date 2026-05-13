@@ -8,11 +8,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const summaryOutput = document.getElementById('summary-output');
     const loader = document.getElementById('loader');
 
-    // ✅ NEW: Language selector elements
+    // ✅ Language selector elements
     const targetLanguage = document.getElementById('target-language');
     const translationTitle = document.getElementById('translation-title');
 
-    // ✅ NEW: Language names map for updating the output title
+    // ✅ Language names map
     const languageNames = {
         de: 'German',
         fr: 'French',
@@ -25,17 +25,16 @@ document.addEventListener('DOMContentLoaded', function() {
         fa: 'Persian'
     };
 
-    // ✅ NEW: Update output title when language changes
+    // ✅ Update button text and output title when language changes
     targetLanguage.addEventListener('change', function() {
         const selectedLang = languageNames[this.value];
+        translateBtn.textContent = `Translate to ${selectedLang}`;
         translationTitle.textContent = `${selectedLang} Translation`;
     });
 
     // Translate functionality
     translateBtn.addEventListener('click', function() {
         const text = inputText.value.trim();
-
-        // ✅ NEW: Get selected language
         const targetLang = targetLanguage.value;
         const targetLangName = languageNames[targetLang];
 
@@ -51,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function() {
             headers: {
                 'Content-Type': 'application/json',
             },
-            // ✅ NEW: Send target_lang to server
+            // ✅ Send target_lang to server
             body: JSON.stringify({ text: text, target_lang: targetLang }),
         })
         .then(response => {
@@ -63,8 +62,9 @@ document.addEventListener('DOMContentLoaded', function() {
         .then(data => {
             translationOutput.textContent = data.translation;
 
-            // ✅ NEW: Update title with selected language
+            // ✅ Update title and button after result
             translationTitle.textContent = `${targetLangName} Translation`;
+            translateBtn.textContent = `Translate to ${targetLangName}`;
 
             translationOutput.classList.add('highlight');
             setTimeout(() => {
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Summarize functionality (unchanged)
+    // Summarize functionality
     summarizeBtn.addEventListener('click', function() {
         const text = inputText.value.trim();
         if (!text) {
@@ -125,9 +125,10 @@ document.addEventListener('DOMContentLoaded', function() {
         translationOutput.textContent = '';
         summaryOutput.textContent = '';
 
-        // ✅ NEW: Reset title back to selected language
+        // ✅ Reset title and button to current selected language
         const selectedLang = languageNames[targetLanguage.value];
         translationTitle.textContent = `${selectedLang} Translation`;
+        translateBtn.textContent = `Translate to ${selectedLang}`;
 
         this.classList.add('clicked');
         setTimeout(() => {
